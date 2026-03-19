@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+  Minimal typesystem to demonstrate the issue.
+  Only wraps 1 enum + 1 value type, yet shiboken emits the
+  enum converters/init blocks multiple times in the module wrapper.
+-->
+<typesystem package="MRE">
+    <load-typesystem name="typesystem_core.xml" generate="no"/>
+    <load-typesystem name="typesystem_gui.xml" generate="no"/>
+    <load-typesystem name="typesystem_widgets.xml" generate="no"/>
+
+    <!-- Reject classes we don't want -->
+    <rejection class="oclero::qlementine::WidgetAnimationManager"/>
+    <rejection class="oclero::qlementine::WidgetAnimator"/>
+    <rejection class="oclero::qlementine::ThemeEditor"/>
+    <rejection class="oclero::qlementine::QStyleOptionFocusRoundedRect"/>
+    <rejection class="oclero::qlementine::QStyleOptionRoundedButton"/>
+    <rejection class="oclero::qlementine::QStyleOptionSliderF"/>
+    <rejection class="oclero::qlementine::QStyleOptionCommandLinkButton"/>
+    <rejection class="oclero::qlementine::ComboBoxDelegate"/>
+    <rejection class="oclero::qlementine::Action"/>
+    <rejection class="oclero::qlementine::FramelessWindow"/>
+    <rejection class="oclero::qlementine::IconTheme"/>
+
+    <namespace-type name="oclero" visible="false">
+        <namespace-type name="qlementine" visible="false">
+            <enum-type name="ColorRole"/>
+            <value-type name="RadiusesF"/>
+        </namespace-type>
+    </namespace-type>
+</typesystem>
